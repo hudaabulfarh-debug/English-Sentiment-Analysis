@@ -121,3 +121,8 @@ ELECTRA-small was added as the fifth Transformer; confirm and record its actual 
 - [ ] Prepare the final presentation and required cover sheet
 
 This package is ready for repository setup, not yet a submitted GitHub repository. No contributions or grades are claimed on behalf of team members.
+## Trained Model Downloads
+
+- [RoBERTa](https://drive.google.com/file/d/1Ne1WN_-nYwyZN9ogM7i_CvpCX4zqkPJt/view?usp=sharing)
+- [TF-IDF + Logistic Regression](https://drive.google.com/file/d/1qO8GwQ_S-0r4lvfG6mAIV14QOpkk4pK8/view?usp=sharing)
+- 
