@@ -126,3 +126,13 @@ This package is ready for repository setup, not yet a submitted GitHub repositor
 - [RoBERTa](https://drive.google.com/file/d/1Ne1WN_-nYwyZN9ogM7i_CvpCX4zqkPJt/view?usp=sharing)
 - [TF-IDF + Logistic Regression](https://drive.google.com/file/d/1qO8GwQ_S-0r4lvfG6mAIV14QOpkk4pK8/view?usp=sharing)
 - 
+## Download the Team Dataset
+
+[Download train, validation and test CSV files](https://drive.google.com/drive/folders/1itorPZIX4C5x3NDwVVNvpDlkzQkIeFLt?usp=sharing)
+
+Place the three CSV files in the data/ directory.
+
+- Train: 22,500 reviews
+- Validation: 2,500 reviews
+- Test: 25,000 reviews
+- Total: 50,000 reviews
