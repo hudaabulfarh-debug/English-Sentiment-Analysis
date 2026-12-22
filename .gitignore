@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+models/*
+!models/README.md
+
+data/*.csv
+*.zip
+*.pt
+*.safetensors
