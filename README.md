@@ -97,13 +97,17 @@ README.md
 
 Complete member names and actual contributions before submitting. The initial five-member division was:
 
-| Member | Work |
+## Team Members and Responsibilities
+
+| Member | Responsibility |
 |---|---|
-| Member 1 | Data acquisition, EDA, cleaning, split, baseline, shared notebook |
-| Member 2 | DistilBERT tokenization, feature extraction, fine-tuning, evaluation |
-| Member 3 | BERT tokenization, feature extraction, fine-tuning, evaluation |
-| Member 4 | RoBERTa tokenization, feature extraction, fine-tuning, evaluation |
-| Member 5 | ALBERT tokenization, feature extraction, fine-tuning, evaluation |
+| Mohamed Essam | Data acquisition, EDA, preprocessing, dataset splitting and baseline |
+| Nassem Yasser Kamel | DistilBERT |
+| Neigar Mohamed Heikal | BERT-base |
+| Huda Mohamed Abulfarh | RoBERTa |
+| Salma Ahmed | ALBERT |
+
+ELECTRA-small contribution: to be confirmed by the team before submission.
 
 ELECTRA-small was added as the fifth Transformer; confirm and record its actual owner. Document the actual contributions to comparison, LIME/error analysis, deployment, quantization, README, GitHub and presentation rather than inventing member names or commits.
 
