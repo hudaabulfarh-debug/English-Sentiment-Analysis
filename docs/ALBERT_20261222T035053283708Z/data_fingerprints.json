@@ -1,0 +1,12 @@
+{
+  "sha256": {
+    "train.csv": "fd8ba683033218b2065a07ffb173c848e86c9e57168f1989f3233f40f2626520",
+    "validation.csv": "f76306e05a3468a94d5d1388ee8281257c9888f82f7f427aea5c51a48da5741c",
+    "test.csv": "3fdcca16fbd040aaf31beef3d92dcd7b7937293c58bcf3f84d53ea2fe9ddd5c2"
+  },
+  "normalized_text_overlap": {
+    "train_validation": 18,
+    "train_test": 111,
+    "validation_test": 12
+  }
+}

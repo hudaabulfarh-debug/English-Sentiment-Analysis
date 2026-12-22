@@ -23,12 +23,12 @@ All Transformer notebooks use seed 42, fixed max length 256, effective training 
 
 ## Original test-set results
 
-All rows are measured results on the same 25,000 test reviews. Precision, recall and F1 refer to the positive class. The baseline and RoBERTa rows use the newer reruns created to save their deployment weights, not the earlier runs.
+All rows are measured results on the same 25,000 test reviews. Precision, recall and F1 refer to the positive class. The baseline, RoBERTa and ALBERT rows use the newer reruns created to save their deployment weights, not the earlier runs. ALBERT run: 20261222T035053283708Z. The new ALBERT accuracy is 92.872% (previous run 92.976%); the deployment weights and current results refer to this same new run.
 
 | Model | Accuracy | Precision | Recall | F1 | Package (MiB) | Train (s) | Inference (ms/review) | Device |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | RoBERTa | 94.51% | 93.53% | 95.63% | 94.57% | 478.91 | 837.99 | 3.674 | Tesla T4 |
-| ALBERT | 92.98% | 92.17% | 93.94% | 93.04% | 46.75 | 1204.81 | 6.312 | Tesla T4 |
+| ALBERT | 92.87% | 92.22% | 93.65% | 92.93% | 46.75 | 1249.26 | 6.823 | Tesla T4 |
 | BERT | 92.40% | 91.71% | 93.23% | 92.47% | 418.35 | 825.78 | 3.458 | Tesla T4 |
 | DistilBERT | 91.72% | 91.32% | 92.22% | 91.76% | 256.11 | 409.04 | 1.644 | Tesla T4 |
 | ELECTRA-small | 90.32% | 87.42% | 94.19% | 90.68% | 52.39 | 276.63 | 0.790 | Tesla T4 |
@@ -42,14 +42,15 @@ RoBERTa leads quality on the original held-out split (94.51% accuracy, 94.57% F1
 
 FastAPI + Uvicorn, HTML/CSS/JavaScript frontend, model selection and live predictions after a short typing pause. The app loads locally saved trained model exports once at startup, validates inputs, returns the label and confidence, and exposes Swagger UI.
 
-The local demo was verified with RoBERTa and TF-IDF + Logistic Regression. The software also supports the remaining four model IDs, but their weights must be installed before they can be selected. No model files are bundled, because the deployment weights are saved separately in the team's Drive.
+The local demo was verified with RoBERTa, TF-IDF + Logistic Regression and ALBERT. ALBERT correctly classified both example reviews in the UI (99.9% displayed confidence for each). The remaining three model IDs require their saved trained weights and testing before they can be selected. No model files are bundled, because the deployment weights are saved separately in the team's Drive.
 
 ### Run on Windows (Python 3.12 recommended)
 
-1. Extract this project. Place the team's saved RoBERTa and baseline submission ZIPs in the project directory (or provide their full paths). Import them:
+1. Extract this project. Place the team's saved RoBERTa, baseline and ALBERT submission ZIPs in the project directory (or provide their full paths). Download links are in [models/README.md](models/README.md). Import them:
    ```cmd
    python import_model.py roberta "roberta_submission.zip"
    python import_model.py baseline "baseline_submission.zip"
+   python import_model.py albert "albert_submission.zip"
    ```
 2. Install dependencies:
    ```cmd
@@ -115,16 +116,17 @@ ELECTRA-small was added as the fifth Transformer; confirm and record its actual 
 
 - [x] Six model/baseline notebooks with recorded runs
 - [x] Unified metrics, confusion matrices, plots and explainability
-- [x] Local bonus app observed running with two installed models
+- [x] Local bonus app observed running with three installed models
 - [x] Quantization paired benchmark result observed
 - [x] Quantization export/plot cell executed and saved
 - [ ] Add exact team CSVs or a verified access/download link and instructions
-- [ ] Add team-controlled Drive/download links for trained models; install remaining exports for full model selection
+- [x] Add download links for RoBERTa, baseline and ALBERT
+- [ ] Obtain and install BERT, DistilBERT and ELECTRA-small exports for full model selection
 - [ ] Confirm split-overlap handling with instructor/team and document the decision
-- [ ] Fill actual names/roles and make individual GitHub commits
+- [ ] Confirm all actual contributions (including ELECTRA-small and bonus tasks) and individual GitHub commits
 - [ ] Prepare the final presentation and required cover sheet
 
-This package is ready for repository setup, not yet a submitted GitHub repository. No contributions or grades are claimed on behalf of team members.
+The repository contains the executed notebooks and deployment code; remaining submission tasks and access checks are listed above. No contributions or grades are claimed on behalf of team members.
 ## Trained Model Downloads
 
 - [RoBERTa](https://drive.google.com/file/d/1Ne1WN_-nYwyZN9ogM7i_CvpCX4zqkPJt/view?usp=sharing)

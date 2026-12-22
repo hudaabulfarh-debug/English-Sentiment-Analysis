@@ -1,6 +1,6 @@
 # English Sentiment Analysis — Deployment Bonus
 
-Local FastAPI + browser front end with live predictions from the team's fine-tuned sentiment models. This implementation covers the requested mechanisms for FastAPI, front end and real-time inference (4 potential bonus points after demonstrating them working). LoRA/quantization is a separate bonus and not included.
+Local FastAPI + browser front end with live predictions from the team's fine-tuned sentiment models. This implementation covers the requested mechanisms for FastAPI, front end and real-time inference (4 potential bonus points after demonstrating them working). Quantization was separately evaluated in the executed RoBERTa quantization notebook.
 
 ## 1. Export and import the real weights
 
@@ -14,9 +14,9 @@ If the runtime was disconnected, check your saved Drive/output archive first. Do
 Extract this bonus ZIP to a folder. Open a terminal in that folder. Import the exact latest RoBERTa submission ZIP (best original-test F1), and at least one more model so model selection can be demonstrated:
 ```powershell
 python import_model.py roberta "C:\path\to\roberta_submission.zip"
-python import_model.py electra "C:\path\to\electra_submission.zip"
+python import_model.py albert "C:\path\to\albert_submission.zip"
 ```
-Change paths to your actual ZIP filenames. Other supported model identifiers: distilbert, bert, albert, baseline. Example:
+Change paths to your actual ZIP filenames. Other supported model identifiers: distilbert, bert, electra, baseline. Example:
 ```powershell
 python import_model.py baseline "C:\path\to\baseline_submission.zip"
 ```
@@ -51,10 +51,10 @@ Open /docs, select POST /predict → Try it out. Send:
 A successful response contains label, confidence (0–1), both class probabilities, selected model and measured inference milliseconds. These are actual probabilities from installed weights, not fixed demo values. Try empty text for validation and an alternative installed model. Use the browser UI to type a review; with live mode enabled the API is called after a 450 ms typing pause. Test the positive and negative examples (the model may make mistakes). The latency shown includes the inference pipeline, not browser network time.
 
 ## 5. Evaluation context
-Your test set contains 25,000 reviews; the original results reported RoBERTa 94.38% accuracy and 94.44% positive-class F1. Overlapping review text was disclosed in the notebooks; the deployment does not repair that evaluation limitation. Scores are not recalculated by this API. Input normalization removes HTML line breaks and normalizes whitespace; Transformers use the saved tokenizer and max_length=256. Confidence is the model's estimated probability, not a guarantee.
+Your test set contains 25,000 reviews; the original results reported RoBERTa 94.51% accuracy and 94.57% positive-class F1. Overlapping review text was disclosed in the notebooks; the deployment does not repair that evaluation limitation. Scores are not recalculated by this API. Input normalization removes HTML line breaks and normalizes whitespace; Transformers use the saved tokenizer and max_length=256. Confidence is the model's estimated probability, not a guarantee.
 
 ## 6. Repository placement
 Copy api/, import_model.py and requirements.txt into your GitHub project alongside notebooks/, models/ and docs/. Avoid committing large model files directly; use approved storage/download links. Keep your project-level README and add these deployment instructions. Each member should make their own contribution commits.
 
 ## Validation scope
-The included service can be tested locally. Real pretrained weights and tokenizer files must come from your team's exports; this package does not contain them. The tests use a small local classifier only to verify request routing and validation; they do not certify accuracy of the team's RoBERTa model. Install the genuine weights and confirm the Swagger and browser predictions before claiming the deployment bonus.
+The included service can be tested locally. Real pretrained weights and tokenizer files must come from your team's exports; this package does not contain them. The tests use a small local classifier only to verify request routing and validation; they do not certify accuracy of the team's RoBERTa model. The local demo has three installed models (RoBERTa, ALBERT and baseline) with observed example predictions; the remaining three still require trained weights and testing. See Bonus_Validation.md. Install the genuine weights and confirm the Swagger and browser predictions before claiming the deployment bonus.
